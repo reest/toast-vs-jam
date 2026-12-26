@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Toast vs Jam: breakfast kart racing</title>
+<meta name="description" content="A very long dachshund and a kiwi who can't fly race karts across a giant breakfast. Free, in your browser.">
+<meta name="theme-color" content="#3a1730">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Toast vs Jam"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/chango.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="load">Warming up the toaster…</div>
+<section id="menu" class="screen" hidden>
+  <h1><span class="t">Toast</span> <i>vs</i> <span class="j">Jam</span></h1>
+  <div class="sheet">
+    <div class="who" role="group" aria-label="Pick your racer">
+      <button data-me="toast"><strong>Toast</strong><span>A very long dachshund</span></button>
+      <button data-me="jam"><strong>Jam</strong><span>A kiwi who can’t fly</span></button>
+    </div>
+    <div id="tracks" class="chips" role="group" aria-label="Course"></div>
+    <p id="note"></p>
+    <div class="dial"><div id="levels" role="group" aria-label="Difficulty"></div><p id="lvnote"></p></div>
+    <button id="go" class="big">Race!</button>
+    <button class="mute link">Sound on</button>
+  </div>
+</section>
+<div id="hud" hidden>
+  <div id="zone"></div>
+  <div class="tl"><div id="pos">1<small>st</small></div><div id="lap">Lap 1/3</div><div id="time">0:00.00</div><div class="berry"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="12" r="7" fill="#e0235a"/><path d="M5 6l5-4 5 4-5 2z" fill="#7ba428"/></svg><b id="ber">0</b></div></div>
+  <div class="tr"><button id="pauseb" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h4v14H4zM12 3h4v14h-4z" fill="currentColor"/></svg></button><canvas id="map" width="180" height="180"></canvas></div>
+  <div id="msg" aria-live="polite"></div><div id="count"></div>
+  <svg id="splat" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8c18-4 20 10 30 18s14 22 4 32-8 26-28 28-26-8-36-18S4 46 14 34 32 12 50 8z" fill="#fff"/><circle cx="48" cy="48" r="17" fill="#ffb81f"/><circle cx="42" cy="42" r="5" fill="#fff0b5"/></svg>
+  <div id="stick"><div id="knob"></div></div>
+  <div class="ghost" aria-hidden="true"><span></span>steer</div>
+  <div id="iname"></div><button id="item" aria-label="No item"></button>
+  <button id="hop"><b>Hop</b><span>hold to drift</span></button>
+  <div id="hint" hidden><p>Slide your left thumb to steer. You speed up on your own.</p><p>Tap Hop to jump. Hold it while turning to drift, then let go for a boost.</p></div>
+</div>
+<section id="pause" class="screen card" hidden><div><h2>Paused</h2><button id="resume" class="big">Keep racing</button><button id="restart">Restart race</button><button data-menu>Main menu</button><button class="mute link">Sound on</button></div></section>
+<section id="results" class="screen card low" hidden><div><h2 id="rt"></h2><p id="rl"></p><p class="times"><span id="rtime"></span> <b id="rbest"></b></p><button id="again" class="big">Race again</button><button data-menu>Main menu</button></div></section>
+<noscript>This game needs JavaScript.</noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
